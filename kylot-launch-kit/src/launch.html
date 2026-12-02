@@ -1,0 +1,462 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=block" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0F14}
+body{font-family:'Poppins',sans-serif;color:#F5F1EA;-webkit-font-smoothing:antialiased}
+#bg{position:absolute;inset:0}
+#grain{position:absolute;inset:0;opacity:.07;mix-blend-mode:overlay;z-index:90;
+ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.a{position:absolute}
+.h{font-weight:700;letter-spacing:-.035em;line-height:1.02}
+.hot{background:linear-gradient(100deg,#F79A4E 0%,#EE7A2C 45%,#C6601F 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.kicker{font-family:'Inter';font-weight:600;text-transform:uppercase;letter-spacing:.22em;color:#7FB3B8;font-size:30px}
+.sub{font-family:'Inter';color:rgba(234,220,200,.82);line-height:1.45}
+.glass{background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.035));border:1.5px solid rgba(127,179,184,.25);box-shadow:0 30px 60px -20px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.08)}
+.tile{display:grid;place-items:center;border-radius:28%;background:linear-gradient(150deg,#1B5A5C,#0F3D3E);border:1.5px solid rgba(92,207,203,.35);box-shadow:0 0 30px rgba(92,207,203,.18);color:#5CCFCB}
+.card{width:820px;border-radius:34px;padding:28px 34px;display:flex;align-items:center;gap:28px}
+.card .t{font-weight:600;font-size:38px}.card .s{font-family:Inter;font-size:28px;color:rgba(234,220,200,.6)}
+.red{width:16px;height:16px;border-radius:50%;background:#E5533D;box-shadow:0 0 18px #E5533D;margin-left:auto}
+.pill{display:inline-flex;align-items:center;gap:16px;border-radius:999px;font-family:Inter;font-weight:600;font-size:34px;padding:24px 40px}
+.dot{width:16px;height:16px;border-radius:50%;background:#F2873A;box-shadow:0 0 0 7px rgba(242,135,58,.18),0 0 24px rgba(242,135,58,.8)}
+
+/* ---------- phone ---------- */
+#phone{position:absolute;left:250px;top:560px;width:580px;height:1200px;border-radius:86px;padding:12px;
+  background:linear-gradient(145deg,#5b6b70 0%,#1a2428 22%,#0e1518 60%,#3b484d 100%);
+  box-shadow:0 70px 140px -30px rgba(0,0,0,.85),0 0 0 2px rgba(255,255,255,.05) inset,0 0 80px rgba(92,207,203,.10)}
+.screen{position:relative;width:556px;height:1176px;border-radius:74px;overflow:hidden;background:#0C1A1E;font-family:'Inter',sans-serif;color:#EEF3F2}
+.island{position:absolute;top:16px;left:50%;width:148px;height:42px;margin-left:-74px;border-radius:24px;background:#000;z-index:30}
+.status{position:absolute;top:22px;left:0;right:0;height:34px;padding:0 46px 0 56px;display:flex;justify-content:space-between;align-items:center;z-index:29;font-weight:600;font-size:22px}
+.scr{position:absolute;inset:0;padding:82px 28px 0}
+.hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
+.brand{display:flex;align-items:center;gap:10px;font-family:'Poppins';font-weight:700;font-size:29px;letter-spacing:-.02em}
+.brand i{font-style:normal;font-weight:300;color:#5CCFCB}
+.av{width:46px;height:46px;border-radius:50%;background:linear-gradient(140deg,#7FB3B8,#2E6F73);border:2px solid #0C1A1E;box-shadow:0 0 0 2px #2E6F73}
+.box{background:#132A2F;border:1px solid #1F3E44;border-radius:26px}
+.lbl{font-size:17px;color:#9DB9BB}
+.chip{display:inline-block;padding:9px 16px;border-radius:999px;border:1px solid #2B4D53;font-size:17px;font-weight:600;color:#D5E3E3;margin:0 6px 8px 0}
+.chip.on{background:#2FA7A3;border-color:#2FA7A3;color:#062022}
+.bar{height:10px;border-radius:10px;background:#21414A;overflow:hidden}.bar i{display:block;height:100%;border-radius:10px;background:linear-gradient(90deg,#3FBDB8,#5CCFCB)}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;height:62px;border-radius:18px;background:#E7782E;color:#1A0C02;font-weight:700;font-size:21px}
+.nav{position:absolute;left:0;right:0;bottom:0;height:118px;background:#0E2125;border-top:1px solid #1D3A40;display:flex;z-index:20;padding-top:16px}
+.nav .it{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:15px;color:#9DB9BB;font-weight:500}
+.navdot{position:absolute;top:-26px;width:80px;height:80px;margin-left:-40px;border-radius:50%;background:#E7782E;box-shadow:0 10px 30px rgba(231,120,46,.45);display:grid;place-items:center;color:#fff;z-index:21}
+.tap{position:absolute;width:90px;height:90px;margin:-45px 0 0 -45px;border-radius:50%;border:3px solid rgba(255,255,255,.85);background:rgba(255,255,255,.18);z-index:40;pointer-events:none}
+.ring{transform:rotate(-90deg)}
+.num{font-variant-numeric:tabular-nums}
+</style></head>
+<body>
+<div id="bg"></div>
+
+<!-- S1 -->
+<div id="s1" class="a" style="left:110px;top:620px">
+  <div class="h l1" style="font-size:120px">Your goals.</div>
+  <div class="h l1" style="font-size:120px">Your workouts.</div>
+  <div class="h l1" style="font-size:120px">Your meals.</div>
+  <div class="h l1" style="font-size:120px">Your money.</div>
+</div>
+
+<!-- S2 -->
+<div id="s2h" class="a" style="left:110px;top:330px;width:880px">
+  <div class="kicker" style="margin-bottom:28px">Be honest</div>
+  <div class="h" style="font-size:104px">Everything,<br><span class="hot">everywhere.</span></div>
+</div>
+<div id="s2h2" class="a" style="left:110px;top:330px;width:880px">
+  <div class="kicker" style="margin-bottom:28px">And still</div>
+  <div class="h" style="font-size:104px">you <span class="hot">lose track.</span></div>
+</div>
+<div id="cards"></div>
+<svg id="track" class="a" style="left:0;top:1450px" width="1080" height="300" viewBox="0 0 1080 300" fill="none">
+  <defs><linearGradient id="tr" x1="0" x2="1"><stop offset="0" stop-color="#5CCFCB"/><stop offset="1" stop-color="#2E6F73"/></linearGradient></defs>
+  <path id="trk1" d="M-20 260 C 160 260, 220 90, 420 90 S 600 200, 640 170" stroke="url(#tr)" stroke-width="12" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1"/>
+  <g id="trk2"><path d="M720 120 C 800 70, 860 230, 940 190" stroke="#2E6F73" stroke-width="12" stroke-linecap="round" stroke-dasharray="2 28"/></g>
+  <g id="trkdot"><circle cx="640" cy="170" r="18" fill="#F2873A"/><circle cx="640" cy="170" r="42" stroke="#F2873A" stroke-width="3" opacity=".45"/></g>
+</svg>
+
+<!-- S3 logo -->
+<div id="glow" class="a" style="left:90px;top:300px;width:900px;height:900px;border-radius:50%;background:radial-gradient(circle,rgba(92,207,203,.32),transparent 62%)"></div>
+<svg id="logo" class="a" style="left:300px;top:510px" width="480" height="435" viewBox="60 55 740 670">
+  <defs>
+    <linearGradient id="ka" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5CCFCB"/><stop offset="1" stop-color="#1E4A52"/></linearGradient>
+    <linearGradient id="kb" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#62D3CE"/><stop offset=".55" stop-color="#3E9CA0"/><stop offset="1" stop-color="#1D4650"/></linearGradient>
+    <linearGradient id="kc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C6561F"/><stop offset="1" stop-color="#EE7E31"/></linearGradient>
+  </defs>
+  <path id="pa" fill="url(#ka)" d="M72 510 V135 Q72 65 145 65 H278 Q297 65 297 85 V290 Z"/>
+  <path id="pb" fill="url(#kb)" d="M72 552 L566 68 H775 L128 714 H98 Q72 714 72 688 Z"/>
+  <path id="pc" fill="url(#kc)" d="M383 552 Q374 542 384 531 L478 425 Q492 410 506 424 L790 708 H568 Q556 708 546 698 Z"/>
+</svg>
+<svg width="0" height="0" style="position:absolute"><defs>
+  <symbol id="K" viewBox="60 55 740 670"><path fill="url(#ka)" d="M72 510 V135 Q72 65 145 65 H278 Q297 65 297 85 V290 Z"/><path fill="url(#kb)" d="M72 552 L566 68 H775 L128 714 H98 Q72 714 72 688 Z"/><path fill="url(#kc)" d="M383 552 Q374 542 384 531 L478 425 Q492 410 506 424 L790 708 H568 Q556 708 546 698 Z"/></symbol>
+</defs></svg>
+<div id="s3t" class="a" style="left:0;right:0;top:1080px;text-align:center">
+  <div class="h" style="font-size:150px">Kylot</div>
+  <div class="h hot" style="font-size:62px;letter-spacing:-.02em;margin-top:18px">Keep your life on track.</div>
+</div>
+
+<!-- headline for phone scenes -->
+<div id="heads"></div>
+
+<!-- phone -->
+<div id="phone"><div class="screen" id="screen">
+  <div class="island"></div>
+  <div class="status"><span>9:41</span><span style="display:flex;gap:8px;align-items:center">
+    <svg width="28" height="18" viewBox="0 0 28 18"><rect x="0" y="12" width="5" height="6" rx="1" fill="#EEF3F2"/><rect x="7" y="8" width="5" height="10" rx="1" fill="#EEF3F2"/><rect x="14" y="4" width="5" height="14" rx="1" fill="#EEF3F2"/><rect x="21" y="0" width="5" height="18" rx="1" fill="#EEF3F2"/></svg>
+    <svg width="40" height="20" viewBox="0 0 40 20"><rect x=".5" y=".5" width="34" height="19" rx="5" fill="none" stroke="#EEF3F2" opacity=".5"/><rect x="3" y="3" width="28" height="14" rx="3" fill="#EEF3F2"/><rect x="36" y="6" width="3" height="8" rx="1.5" fill="#EEF3F2" opacity=".5"/></svg></span></div>
+  <div id="screens"></div>
+  <div class="nav" id="nav"></div>
+  <div class="tap" id="tap"></div>
+</div></div>
+
+<!-- end card -->
+<svg id="swoosh" class="a" style="right:0;bottom:0" width="820" height="1050" viewBox="0 0 1000 1000" preserveAspectRatio="none">
+  <defs><linearGradient id="sw" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#C6601F"/><stop offset="1" stop-color="#F2873A"/></linearGradient><filter id="swb"><feGaussianBlur stdDeviation="18"/></filter></defs>
+  <path d="M1000 260 C 760 520, 520 760, 180 1000 L 520 1000 C 760 820, 900 640, 1000 520 Z" fill="url(#sw)" opacity=".35" filter="url(#swb)"/>
+  <path d="M1000 300 C 770 540, 540 770, 240 1000 L 470 1000 C 730 800, 890 620, 1000 470 Z" fill="url(#sw)"/>
+</svg>
+<div id="s10" class="a" style="left:110px;top:400px;width:880px">
+  <div class="e" style="display:flex;align-items:center;gap:22px;font-weight:700;font-size:64px;letter-spacing:-.03em"><svg width="76" height="69"><use href="#K"/></svg>Kylot</div>
+  <div class="h e" style="font-size:120px;margin-top:120px">Your whole life.</div>
+  <div class="h hot e" style="font-size:120px">One app.</div>
+  <div class="sub e" style="font-size:42px;margin-top:44px">Goals, fitness, nutrition and money.<br>Finally in one place.</div>
+  <div class="e" style="margin-top:80px"><div class="pill glass" id="endpill"><span class="dot"></span><span id="endpilltext">Launching early 2027</span></div></div>
+  <div class="kicker e" style="margin-top:56px;color:#F5F1EA;letter-spacing:.18em;display:flex;align-items:center;gap:18px">
+    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#5CCFCB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></svg>
+    <span id="endcta">Follow for launch day</span></div>
+</div>
+
+<div id="grain"></div>
+
+<script>
+// ================= timeline (shared with src/launch_sound.py) =================
+const BEAT = 0.5125;
+const T = { s2: 3.6, logo: 8.4, hit: 9.05, phone: 11.1, goals: 15.2, fitness: 21.35, nutrition: 27.5, finance: 33.65, montage: 39.8, end: 43.9, total: 51.0 };
+window.DURATION = T.total;
+window.TIMELINE = T;
+if (location.hash === '#launchday') {
+  document.getElementById('endpilltext').textContent = 'Available now on iOS & Android';
+  document.getElementById('endcta').textContent = 'Download Kylot today';
+}
+
+// ================= icons =================
+const I = {
+  home: '<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+  goals: '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
+  fitness: '<path d="M14.4 14.4 9.6 9.6"/><path d="M18.657 21.485a2 2 0 1 1-2.829-2.828l-1.767 1.768a2 2 0 1 1-2.829-2.829l6.364-6.364a2 2 0 1 1 2.829 2.829l-1.768 1.767a2 2 0 1 1 2.828 2.829z"/><path d="m21.5 21.5-1.4-1.4"/><path d="M3.9 3.9 2.5 2.5"/><path d="M6.404 12.768a2 2 0 1 1-2.829-2.829l1.768-1.767a2 2 0 1 1-2.828-2.829l2.828-2.828a2 2 0 1 1 2.829 2.828l1.767-1.768a2 2 0 1 1 2.829 2.829z"/>',
+  nutrition: '<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>',
+  finance: '<path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>',
+  plus: '<path d="M5 12h14"/><path d="M12 5v14"/>',
+  chev: '<path d="m9 18 6-6-6-6"/>',
+  play: '<polygon points="6 3 20 12 6 21 6 3" fill="currentColor"/>',
+  flame: '<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>',
+  cardio: '<path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/>',
+  mobility: '<circle cx="12" cy="5" r="2"/><path d="M4 9.5 12 11l8-1.5"/><path d="M12 11v4l-3 6"/><path d="m12 15 3 6"/>',
+  hiit: '<line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/>',
+  layers: '<path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="m2 12 8.58 3.91a2 2 0 0 0 1.66 0L21 12"/><path d="m2 17 8.58 3.91a2 2 0 0 0 1.66 0L21 17"/>',
+  transfer: '<path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/>',
+  income: '<circle cx="12" cy="12" r="10"/><path d="M12 8v8"/><path d="m8 12 4 4 4-4"/>',
+  receipt: '<path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6"/><path d="M16 12H8"/>',
+  bank: '<path d="M3 22h18"/><path d="M6 18v-7"/><path d="M10 18v-7"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="M12 2 20 7H4z"/>',
+  cal: '<rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/>',
+  house: '<path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+  eye: '<path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/>',
+  alert: '<circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/>',
+};
+const ic = (k, s, c = 'currentColor', w = 2) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${I[k]}</svg>`;
+const brand = (sec) => `<div class="hdr"><div class="brand"><svg width="38" height="34"><use href="#K"/></svg>Kylot<i>${sec}</i></div><div style="display:flex;gap:16px;align-items:center;color:#D5E3E3">${ic('sun', 26)}<div class="av"></div></div></div>`;
+const MOUNTAINS = (h, sun = true) => `<svg width="100%" height="${h}" viewBox="0 0 500 ${h}" preserveAspectRatio="xMidYMax slice">
+  <defs><linearGradient id="sky${h}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7E6D2"/><stop offset="1" stop-color="#EAF3F0"/></linearGradient></defs>
+  <rect width="500" height="${h}" fill="url(#sky${h})"/>${sun ? `<circle cx="380" cy="${h * .32}" r="${h * .14}" fill="#F6C9A0"/>` : ''}
+  <path d="M0 ${h * .62} L70 ${h * .42} L140 ${h * .58} L220 ${h * .36} L300 ${h * .55} L380 ${h * .4} L500 ${h * .6} V${h} H0Z" fill="#7FC2BF"/>
+  <path d="M0 ${h * .78} L90 ${h * .56} L170 ${h * .72} L260 ${h * .52} L350 ${h * .7} L430 ${h * .58} L500 ${h * .7} V${h} H0Z" fill="#3E9C98"/>
+  <path d="M0 ${h * .92} L120 ${h * .74} L230 ${h * .88} L340 ${h * .72} L500 ${h * .86} V${h} H0Z" fill="#23716F"/></svg>`;
+
+// ================= app screens =================
+const SCREENS = {
+  splash: `<div class="scr" style="background:#FBFAF7;color:#1F4A50;padding:0">
+    <div style="position:absolute;top:230px;left:0;right:0;text-align:center">
+      <svg width="120" height="109"><use href="#K"/></svg>
+      <div style="font-family:Poppins;font-weight:700;font-size:92px;letter-spacing:-.03em;line-height:1;margin-top:14px;color:#1F4A50">Kylot</div>
+      <div style="font-size:26px;color:#4D6468;margin-top:12px;font-weight:500">Keep your life on track</div></div>
+    <div style="position:absolute;left:0;right:0;top:560px">${MOUNTAINS(340)}</div>
+    <div style="position:absolute;left:0;right:0;bottom:0;height:330px;background:#FBFAF7;border-radius:40px 40px 0 0;padding:44px 36px;text-align:center">
+      <div style="font-family:Poppins;font-weight:700;font-size:38px;color:#14262A;letter-spacing:-.02em">Your life, in one place</div>
+      <div style="font-size:20px;color:#4D6468;margin-top:8px">Goals, fitness, nutrition and money.</div>
+      <div class="btn" style="background:#1F4A50;color:#fff;margin-top:34px">Get started</div>
+      <div class="btn" style="background:transparent;border:1.5px solid #6F8C8F;color:#1F4A50;margin-top:14px">Sign in</div></div></div>`,
+
+  goals: `<div class="scr">${brand(' Goals')}
+    <div style="border-radius:24px;overflow:hidden;position:relative;height:150px">${MOUNTAINS(150)}
+      <div style="position:absolute;left:24px;top:30px;font-family:Poppins;font-weight:700;font-size:30px;color:#14262A;line-height:1.1">Keep going,<br>Alex!</div></div>
+    <div class="box" style="margin-top:18px;padding:18px 22px;display:flex;align-items:center;gap:18px">
+      <svg width="64" height="64" viewBox="0 0 64 64" class="ring"><circle cx="32" cy="32" r="26" stroke="#21414A" stroke-width="8" fill="none"/><circle id="gring" cx="32" cy="32" r="26" stroke="#3FBDB8" stroke-width="8" fill="none" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100"/></svg>
+      <div><div style="font-weight:700;font-size:24px"><span class="num" id="gpct">0</span>% overall</div><div class="lbl">4 active goals</div></div>
+      <div style="margin-left:auto;color:#F2873A">${ic('flame', 30)}</div></div>
+    <div style="margin-top:18px"><span class="chip on">All Goals (24)</span><span class="chip">Active (4)</span><span class="chip">Needs attention (1)</span><span class="chip">Completed (20)</span></div>
+    ${[['Run a 10K', 'Due Mar 14', 62, ''], ['Save $5,000', 'Due Jun 30', 48, ''], ['Read 12 books', 'Updated 9 days ago', 25, 'att']].map(([n, d, p, f], i) => `
+    <div class="box gcard" style="margin-top:12px;padding:18px 22px">
+      <div style="display:flex;justify-content:space-between;align-items:center"><div style="font-weight:700;font-size:22px">${n}</div><div class="num" style="font-weight:700;font-size:20px;color:#5CCFCB"><span class="gp" data-p="${p}">0</span>%</div></div>
+      <div style="display:flex;gap:10px;align-items:center;margin:6px 0 12px"><span class="lbl">${d}</span>${f ? `<span class="att" style="display:inline-flex;gap:6px;align-items:center;padding:4px 10px;border-radius:999px;background:#4A1E18;color:#FF9C85;font-size:15px;font-weight:600">${ic('alert', 15)}Needs attention</span>` : ''}</div>
+      <div class="bar"><i class="gb" data-p="${p}" style="width:0%"></i></div></div>`).join('')}
+    <div class="btn" id="addgoal" style="margin-top:18px">${ic('plus', 24, '#1A0C02', 2.6)}Add Goal</div></div>`,
+
+  fitness: `<div class="scr">${brand(' Fitness')}
+    <div style="border-radius:24px;padding:24px;background:linear-gradient(130deg,#2FA7A3,#1B6B6A 60%,#164E52);position:relative;overflow:hidden;height:200px">
+      <div style="position:absolute;right:-20px;bottom:-30px;opacity:.25;color:#062022">${ic('fitness', 210, '#062022', 1.6)}</div>
+      <div style="font-size:16px;font-weight:600;color:#D7F3F1;display:flex;gap:8px;align-items:center">${ic('house', 18)}Workouts</div>
+      <div style="font-family:Poppins;font-weight:700;font-size:32px;line-height:1.1;margin-top:8px">Choose your<br>workout</div>
+      <div style="display:inline-flex;margin-top:16px;padding:10px 18px;border-radius:12px;background:#E7782E;color:#1A0C02;font-weight:700;font-size:17px;gap:6px;align-items:center">Select workout ${ic('chev', 16, '#1A0C02', 3)}</div></div>
+    <div style="display:flex;gap:14px;margin-top:14px">
+      <div style="flex:1;border-radius:22px;padding:18px;background:#CDEBE6;color:#123;height:150px"><div style="color:#1B6B6A">${ic('house', 28)}</div><div style="font-weight:800;font-size:22px;margin-top:8px">Home Workouts</div><div style="font-size:15px;color:#3B5B5E;margin-top:4px">Effective workouts anywhere.</div></div>
+      <div style="flex:1;border-radius:22px;padding:18px;background:#F6D7BF;color:#2a1405;height:150px"><div style="color:#B4561B">${ic('fitness', 28)}</div><div style="font-weight:800;font-size:22px;margin-top:8px">Gym Workouts</div><div style="font-size:15px;color:#6B4A33;margin-top:4px">Structured plans for the gym.</div></div></div>
+    <div style="display:flex;justify-content:space-between;margin:22px 0 12px"><div style="font-weight:700;font-size:22px">Workout Categories</div><div style="color:#F2873A;font-weight:600;font-size:17px">View all</div></div>
+    <div style="display:flex;justify-content:space-between">
+      ${[['fitness', 'Strength'], ['cardio', 'Cardio'], ['mobility', 'Mobility'], ['hiit', 'HIIT'], ['layers', 'Full Body']].map(([k, n]) => `
+      <div style="display:flex;flex-direction:column;align-items:center;gap:8px;width:92px"><div class="cat" style="width:76px;height:76px;border-radius:22px;display:grid;place-items:center;background:#132A2F;border:1.5px solid #1F3E44;color:#F2873A">${ic(k, 32)}</div><div style="font-size:15px;color:#C9DADB">${n}</div></div>`).join('')}</div>
+    <div style="display:flex;justify-content:space-between;margin:22px 0 12px"><div style="font-weight:700;font-size:22px;display:flex;gap:10px;align-items:center"><span style="color:#F2873A">${ic('cal', 22)}</span>My Workouts</div><div style="color:#F2873A;font-weight:600;font-size:17px">View all</div></div>
+    <div class="box" style="padding:16px 18px;display:flex;gap:16px;align-items:center">
+      <div style="width:72px;height:72px;border-radius:16px;background:linear-gradient(140deg,#2FA7A3,#164E52);display:grid;place-items:center;color:#062022">${ic('mobility', 34, '#E9FFFD')}</div>
+      <div style="flex:1"><div style="font-weight:700;font-size:20px">Home Starter</div><div class="lbl" id="fweek">Week 1 of 4</div><div class="bar" style="margin-top:10px;height:8px"><i id="fbar" style="width:25%"></i></div></div>
+      <div id="fplay" style="width:48px;height:48px;border-radius:50%;background:#2FA7A3;display:grid;place-items:center;color:#062022">${ic('play', 20, '#062022')}</div></div>
+    <div style="display:flex;justify-content:space-between;margin:22px 0 12px"><div style="font-weight:700;font-size:22px">Recommended for You</div><div style="color:#5CCFCB;font-weight:600;font-size:17px">See all</div></div>
+    <div style="display:flex;gap:14px">
+      ${[['Full Body Burn', '30 min · Moderate', 'linear-gradient(140deg,#E7782E,#8A3A12)', 'layers'], ['Lower Body Tone', '20 min · Beginner', 'linear-gradient(140deg,#2FA7A3,#164E52)', 'mobility']].map(([n, d, g, k]) => `
+      <div class="box" style="flex:1;overflow:hidden"><div style="height:96px;background:${g};display:grid;place-items:center;color:#fff">${ic(k, 44, '#FFF5EC', 1.8)}</div>
+        <div style="padding:12px 14px"><div style="font-weight:700;font-size:18px">${n}</div><div class="lbl" style="font-size:15px">${d}</div></div></div>`).join('')}</div></div>`,
+
+  nutrition: `<div class="scr">${brand(' Nutrition')}
+    <div style="display:flex;border:1px solid #2B4D53;border-radius:16px;overflow:hidden;font-weight:600;font-size:18px;text-align:center">
+      <div style="flex:1;padding:12px;background:#2FA7A3;color:#062022">Daily</div><div style="flex:1;padding:12px">History</div><div style="flex:1;padding:12px">Progress</div></div>
+    <div style="display:flex;justify-content:space-between;margin:16px 0">
+      ${[['20', 'Fri'], ['21', 'Sat'], ['22', 'Sun'], ['23', 'Mon'], ['24', 'Tue']].map(([d, w], i) => `<div style="width:84px;padding:10px 0;border-radius:16px;text-align:center;${i === 2 ? 'background:#2FA7A3;color:#062022' : ''}"><div style="font-weight:800;font-size:24px">${d}</div><div style="font-size:15px">${w}</div></div>`).join('')}</div>
+    <div style="border-radius:24px;padding:22px;background:#F5F3EE;color:#14262A">
+      <div style="font-family:Poppins;font-weight:700;font-size:24px;color:#1F4A50">Today’s nutrition</div>
+      <div style="display:flex;align-items:center;margin-top:12px">
+        <div style="flex:1"><div style="font-size:17px;font-weight:600;color:#B4561B;display:flex;gap:6px;align-items:center">${ic('flame', 18)}Calories</div>
+          <div class="num" style="font-weight:800;font-size:52px;letter-spacing:-.02em;line-height:1.1" id="nrem">1,490</div><div style="font-size:16px;color:#4D6468">kcal remaining · Goal 2,000</div></div>
+        <div style="position:relative;width:130px;height:130px"><svg width="130" height="130" viewBox="0 0 64 64" class="ring"><circle cx="32" cy="32" r="27" stroke="#DCE5E3" stroke-width="5" fill="none"/><circle id="nring" cx="32" cy="32" r="27" stroke="#2FA7A3" stroke-width="5" fill="none" stroke-linecap="round" pathLength="100" stroke-dasharray="25.5 100"/></svg>
+          <div style="position:absolute;inset:0;display:grid;place-items:center;text-align:center"><div><div class="num" style="font-weight:800;font-size:28px" id="nlog">510</div><div style="font-size:14px;color:#4D6468">logged</div></div></div></div></div></div>
+    <div style="display:flex;gap:12px;margin-top:14px">
+      ${[['Protein', 'np', 42, '#2FA7A3'], ['Carbs', 'nc', 50, '#E7782E'], ['Fat', 'nf', 16, '#E9B44C']].map(([n, id, v, c]) => `
+      <div class="box" style="flex:1;padding:16px;text-align:center"><div style="width:16px;height:16px;border-radius:50%;background:${c};margin:0 auto 8px"></div><div style="font-size:16px;color:#9DB9BB">${n}</div><div class="num" style="font-weight:800;font-size:30px"><span id="${id}">${v}</span> g</div><div class="bar" style="height:6px;margin-top:8px"><i id="${id}b" style="width:${v / 1.6}%;background:${c}"></i></div></div>`).join('')}</div>
+    <div class="box" style="margin-top:14px;padding:14px 18px;display:flex;align-items:center;justify-content:space-between">
+      <div style="font-size:18px;color:#C9DADB" id="nmeals">1 meal logged</div>
+      <div id="logbtn" style="display:flex;gap:8px;align-items:center;padding:12px 20px;border-radius:14px;background:#1F4A50;border:1px solid #2FA7A3;font-weight:700;font-size:18px">${ic('plus', 20)}Log meal</div></div>
+    <div class="box" style="margin-top:12px;padding:14px 18px;display:flex;gap:14px;align-items:center">
+      <div style="width:52px;height:52px;border-radius:14px;background:#CDEBE6;display:grid;place-items:center;color:#1B6B6A">${ic('nutrition', 26)}</div>
+      <div style="flex:1"><div style="font-weight:700;font-size:19px">Greek yogurt &amp; berries</div><div class="lbl">Breakfast · 510 kcal</div></div><div style="color:#5CCFCB">${ic('chev', 22)}</div></div>
+    <div class="box" id="nmeal" style="margin-top:12px;padding:14px 18px;display:flex;gap:14px;align-items:center">
+      <div style="width:52px;height:52px;border-radius:14px;background:#F6D7BF;display:grid;place-items:center;color:#B4561B">${ic('nutrition', 26)}</div>
+      <div style="flex:1"><div style="font-weight:700;font-size:19px">Chicken quinoa bowl</div><div class="lbl">Lunch · 650 kcal</div></div><div style="color:#5CCFCB">${ic('chev', 22)}</div></div></div>`,
+
+  finance: `<div class="scr">${brand(' Finance')}
+    <div style="display:flex;gap:6px;padding:6px;border-radius:16px;background:#132A2F;font-weight:600;font-size:17px;color:#C9DADB">
+      <div style="padding:10px 16px;border-radius:12px;background:#2FA7A3;color:#062022">Overview</div><div style="padding:10px 14px">Analytics</div><div style="padding:10px 14px">Accounts</div><div style="padding:10px 14px">More</div></div>
+    <div style="margin-top:16px;border-radius:26px;padding:26px;background:linear-gradient(125deg,#2FA7A3,#1B6B6A 55%,#123F44);position:relative">
+      <div style="font-size:18px;color:#D7F3F1">Total Balance</div>
+      <div class="num" style="font-family:Poppins;font-weight:700;font-size:54px;letter-spacing:-.02em;margin-top:2px" id="fbal">$0.00</div>
+      <div style="font-size:17px;color:#D7F3F1">4 accounts · Default Funds</div>
+      <div style="position:absolute;right:26px;top:26px;color:#E9FFFD">${ic('eye', 30)}</div></div>
+    <div style="display:flex;gap:12px;margin-top:14px">
+      ${[['plus', 'Add Expense', 1], ['income', 'Add Income', 0], ['transfer', 'Transfer', 0], ['receipt', 'Record Payment', 0]].map(([k, n, on]) => `
+      <div ${on ? 'id="addexp"' : ''} style="flex:1;height:112px;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;font-size:15px;font-weight:600;${on ? 'background:#E7782E;color:#1A0C02' : 'background:#132A2F;border:1px solid #1F3E44;color:#D5E3E3'}">${ic(k, 26)}<span>${n}</span></div>`).join('')}</div>
+    <div class="box" style="margin-top:14px;padding:16px 18px">
+      <div style="display:flex;justify-content:space-between;font-weight:700;font-size:19px"><span>This Month</span><span style="color:#5CCFCB">Dec 2026</span></div>
+      <div style="display:flex;gap:10px;margin-top:12px">
+        <div style="flex:1;padding:12px;border-radius:14px;background:#183338"><div class="lbl">Income</div><div class="num" style="font-weight:800;font-size:24px" id="finc">$4,200</div></div>
+        <div style="flex:1;padding:12px;border-radius:14px;background:#3A2A1E"><div class="lbl">Expenses</div><div class="num" style="font-weight:800;font-size:24px" id="fexp">$2,315</div></div>
+        <div style="flex:1;padding:12px;border-radius:14px;background:#183338"><div class="lbl">Remaining</div><div class="num" style="font-weight:800;font-size:24px;color:#5CCFCB" id="frem">$1,885</div></div></div></div>
+    <div style="display:flex;justify-content:space-between;margin:18px 0 10px"><div style="font-weight:700;font-size:21px;color:#5CCFCB">Recent Transactions</div><div style="color:#F2873A;font-weight:600;font-size:17px">View all</div></div>
+    ${[['nutrition', 'Groceries', 'Today · Food', '−$84.20', '#FF8A73'], ['fitness', 'Gym membership', 'Yesterday · Fitness', '−$39.00', '#FF8A73'], ['bank', 'Salary', 'Dec 1 · Income', '+$2,100.00', '#5CCFCB']].map(([k, n, d, v, c]) => `
+    <div class="box tx" style="margin-top:10px;padding:14px 18px;display:flex;gap:14px;align-items:center">
+      <div style="width:50px;height:50px;border-radius:14px;background:#1B3A40;display:grid;place-items:center;color:#5CCFCB">${ic(k, 24)}</div>
+      <div style="flex:1"><div style="font-weight:700;font-size:19px">${n}</div><div class="lbl">${d}</div></div><div class="num" style="font-weight:800;font-size:20px;color:${c}">${v}</div></div>`).join('')}</div>`,
+};
+const ORDER = ['splash', 'goals', 'fitness', 'nutrition', 'finance'];
+document.getElementById('screens').innerHTML = ORDER.map((k) => `<div class="scr-wrap" id="sc-${k}" style="position:absolute;inset:0">${SCREENS[k]}</div>`).join('');
+const NAV = [['home', 'Home'], ['goals', 'Goals'], ['fitness', 'Fitness'], ['nutrition', 'Nutrition'], ['finance', 'Finance']];
+document.getElementById('nav').innerHTML = NAV.map(([k, n]) => `<div class="it">${ic(k, 28)}<span>${n}</span></div>`).join('') + `<div class="navdot" id="navdot"></div>`;
+
+// headlines for phone scenes
+const HEADS = [
+  ['phone', 'goals', 'Introducing Kylot', 'Your whole life.<br><span class="hot">One app.</span>'],
+  ['goals', 'fitness', '01 · Goals', 'Turn goals into<br><span class="hot">daily action.</span>'],
+  ['fitness', 'nutrition', '02 · Fitness', 'Your fitness,<br><span class="hot">your way.</span>'],
+  ['nutrition', 'finance', '03 · Nutrition', 'Eat smarter.<br><span class="hot">Stay on track.</span>'],
+  ['finance', 'montage', '04 · Finance', 'Every account.<br><span class="hot">One clear view.</span>'],
+  ['montage', 'end', 'All in one app', 'Finally,<br><span class="hot">in one place.</span>'],
+];
+document.getElementById('heads').innerHTML = HEADS.map(([a, b, k, h]) => `<div class="a hd" style="left:90px;top:220px;width:900px"><div class="kicker" style="margin-bottom:18px">${k}</div><div class="h" style="font-size:84px">${h}</div></div>`).join('');
+
+const CARDS = [
+  ['goals', 'Goals app', 'Last opened 3 weeks ago', -3, 0],
+  ['fitness', 'Workout app', 'Streak lost · 12 days', 2.5, 60],
+  ['nutrition', 'Calorie counter', 'Nothing logged today', -2, 10],
+  ['finance', 'Budget spreadsheet', 'Last updated: August', 3, 50],
+];
+document.getElementById('cards').innerHTML = CARDS.map(([k, t, s], i) =>
+  `<div class="a card glass c" style="left:${110 + CARDS[i][4]}px;top:${760 + i * 170}px"><div class="tile" style="width:84px;height:84px;flex:none">${ic(k, 40, 'currentColor', 1.9)}</div><div><div class="t">${t}</div><div class="s">${s}</div></div><div class="red"></div></div>`).join('');
+
+// ================= animation =================
+const clamp = (x) => Math.max(0, Math.min(1, x));
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const eo = (x) => 1 - Math.pow(1 - x, 3);
+const eio = (x) => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const eback = (x) => { const c = 1.4; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const $ = (s) => document.querySelector(s);
+const $$ = (s) => [...document.querySelectorAll(s)];
+const set = (el, o, tf = '') => { el.style.opacity = o; el.style.transform = tf; };
+const win = (t, a, b, fi = .4, fo = .4) => Math.min(eo(seg(t, a, a + fi)), 1 - eio(seg(t, b - fo, b)));
+const money = (v) => '$' + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const int = (v) => Math.round(v).toLocaleString('en-US');
+
+// which screen shows when (tab switches)
+const SWITCH = [[0, 'splash'], [T.goals, 'goals'], [T.fitness, 'fitness'], [T.nutrition, 'nutrition'], [T.finance, 'finance'],
+  [T.montage + .25, 'goals'], [T.montage + .25 + BEAT * 1.5, 'fitness'], [T.montage + .25 + BEAT * 3, 'nutrition'], [T.montage + .25 + BEAT * 4.5, 'finance']];
+const NAVIDX = { splash: -1, goals: 1, fitness: 2, nutrition: 3, finance: 4 };
+window.TAPS = [];
+
+function tapAt(t, t0, sel) {            // tap ripple centred on an element of the phone screen
+  const p = seg(t, t0, t0 + .45);
+  if (p <= 0 || p >= 1) return false;
+  const r = $(sel).getBoundingClientRect(), sr = $('#screen').getBoundingClientRect(), k = sr.width / 556;
+  const x = (r.left + r.width / 2 - sr.left) / k, y = (r.top + r.height / 2 - sr.top) / k;
+  const el = $('#tap'); el.style.left = x + 'px'; el.style.top = y + 'px';
+  el.style.opacity = (1 - p) * .9; el.style.transform = `scale(${.5 + p * .9})`;
+  return true;
+}
+
+window.render = (t) => {
+  const gx = 80 + 10 * Math.sin(t * .25), gy = 8 + 6 * Math.cos(t * .2), ox = -5 + 8 * Math.sin(t * .18 + 1);
+  $('#bg').style.background = `radial-gradient(55% 35% at ${gx}% ${gy}%, rgba(92,207,203,.28), transparent 70%),radial-gradient(60% 40% at 100% 0%, rgba(46,111,115,.5), transparent 75%),radial-gradient(60% 35% at ${ox}% 102%, rgba(198,96,31,.36), transparent 72%),linear-gradient(165deg,#10403F 0%,#0C2A30 42%,#0A0F14 100%)`;
+
+  // S1
+  const s1out = eio(seg(t, 3.25, 3.65));
+  $$('#s1 .l1').forEach((el, i) => {
+    const st = .25 + i * BEAT * 1.25, p = eo(seg(t, st, st + .55));
+    el.style.opacity = p * (1 - s1out);
+    el.style.transform = `translateY(${(1 - p) * 60 - s1out * 80}px)`;
+    el.style.filter = `blur(${(1 - p) * 10}px)`;
+    if (i < 3) el.style.color = `rgba(245,241,234,${1 - .5 * eo(seg(t, st + .6, st + .9))})`;
+  });
+
+  // S2: cards pile up, then "lose track"
+  set($('#s2h'), win(t, T.s2, 6.0, .45, .3), `translateY(${(1 - eo(seg(t, T.s2, T.s2 + .5))) * 50}px)`);
+  set($('#s2h2'), win(t, 6.0, T.logo, .4, .35), `translateY(${(1 - eo(seg(t, 6.0, 6.5))) * 40}px)`);
+  $$('.c').forEach((el, i) => {
+    const st = T.s2 + .25 + i * .22, p = eback(seg(t, st, st + .6)), pin = eo(seg(t, st, st + .4));
+    const out = eio(seg(t, 5.85 + i * .08, 6.45 + i * .08));
+    set(el, Math.min(pin, 1 - out), `translateY(${(1 - p) * 220 + out * 600}px) rotate(${CARDS[i][3] * p + out * (i % 2 ? 14 : -14)}deg)`);
+    el.querySelector('.red').style.opacity = .6 + .4 * Math.sin(t * 7 + i);
+  });
+  const trk = win(t, 6.2, T.logo, .3, .35);
+  $('#track').style.opacity = trk;
+  $('#trk1').style.strokeDashoffset = 1 - eio(seg(t, 6.3, 7.3));
+  $('#trk2').style.opacity = eo(seg(t, 7.45, 7.8));
+  const dp = eback(seg(t, 7.3, 7.6));
+  $('#trkdot').style.opacity = clamp(dp * 2); $('#trkdot').style.transformOrigin = '640px 170px'; $('#trkdot').style.transform = `scale(${Math.max(dp, 0)})`;
+
+  // S3 logo (hit at T.hit)
+  const L0 = T.hit - .75, s3out = eio(seg(t, T.phone - .4, T.phone));
+  const pa = eo(seg(t, L0, L0 + .5)), pb = eo(seg(t, L0 + .12, L0 + .62)), pc = eback(seg(t, L0 + .25, T.hit + .05));
+  $('#pa').setAttribute('transform', `translate(0 ${(1 - pa) * -260})`); $('#pa').style.opacity = pa;
+  $('#pb').setAttribute('transform', `translate(${(1 - pb) * 320} ${(1 - pb) * -320})`); $('#pb').style.opacity = pb;
+  $('#pc').setAttribute('transform', `translate(${(1 - pc) * 220} ${(1 - pc) * 220})`); $('#pc').style.opacity = clamp(pc);
+  const punch = t >= T.hit ? Math.exp(-(t - T.hit) * 9) : 0;
+  const lg = t < L0 ? 0 : 1 - s3out;
+  set($('#logo'), lg, `translateY(${-s3out * 120}px) scale(${1 + .03 * eo(seg(t, T.hit, T.phone)) + .045 * punch - s3out * .2})`);
+  $('#logo').style.filter = 'drop-shadow(0 0 60px rgba(92,207,203,.35)) drop-shadow(0 0 120px rgba(238,122,44,.2))';
+  set($('#glow'), Math.min(1, eo(seg(t, L0 + .3, T.hit + .5)) + .6 * punch) * (1 - s3out), `scale(${.6 + .4 * eo(seg(t, L0 + .3, T.hit + .8)) + .25 * punch})`);
+  set($('#s3t'), eo(seg(t, T.hit + .25, T.hit + .75)) * (1 - s3out), `translateY(${(1 - eo(seg(t, T.hit + .25, T.hit + .75))) * 40}px)`);
+
+  // phone in/out
+  const pin = eo(seg(t, T.phone, T.phone + .9)), pout = eio(seg(t, T.end - .35, T.end + .35));
+  const pull = eio(seg(t, T.montage + BEAT * 6.5, T.montage + BEAT * 7.8)); // montage pull-back
+  $('#phone').style.opacity = t < T.phone ? 0 : Math.min(1, pin * 1.4) * (1 - pout);
+  $('#phone').style.transform = `translateY(${(1 - pin) * 900 + pout * 200}px) scale(${(.88 + .12 * pin) * (1 - .06 * pull)}) rotate(${(1 - pin) * 6}deg)`;
+
+  // headlines
+  $$('.hd').forEach((el, i) => {
+    const a = T[HEADS[i][0]], b = T[HEADS[i][1]];
+    const st = a + (i === 0 ? .35 : .1);
+    const v = win(t, st, b, .45, .3);
+    el.style.opacity = v;
+    el.style.transform = `translateY(${(1 - eo(seg(t, st, st + .5))) * 40}px)`;
+  });
+
+  // screens: tab-style slide between them
+  let cur = 0;
+  for (let k = 0; k < SWITCH.length; k++) if (t >= SWITCH[k][0]) cur = k;
+  const [ts, name] = SWITCH[cur];
+  const prev = cur > 0 ? SWITCH[cur - 1][1] : null;
+  const fast = ts >= T.montage;
+  const sp = eio(seg(t, ts, ts + (fast ? .3 : .5)));
+  ORDER.forEach((k) => {
+    const el = $('#sc-' + k);
+    if (k === name) { el.style.opacity = 1; el.style.transform = `translateX(${(1 - sp) * 556}px)`; el.style.zIndex = 2; }
+    else if (k === prev && sp < 1) { el.style.opacity = 1 - sp * .6; el.style.transform = `translateX(${-sp * 180}px)`; el.style.zIndex = 1; }
+    else { el.style.opacity = 0; }
+  });
+  // nav
+  const ni = NAVIDX[name], pi = prev ? NAVIDX[prev] : ni;
+  $('#nav').style.opacity = ni < 0 ? 0 : (pi < 0 ? sp : 1);
+  const idx = pi < 0 ? ni : pi + (ni - pi) * sp;
+  $('#navdot').style.left = (55.6 + idx * 111.2) + 'px';
+  $('#navdot').innerHTML = ic(name === 'splash' ? 'goals' : name, 32, '#fff');
+  $$('#nav .it').forEach((el, i) => { el.style.color = Math.abs(idx - i) < .5 ? 'transparent' : '#9DB9BB'; });
+  $('#tap').style.opacity = 0;
+
+  // ---- Goals animation
+  const ga = T.goals + .5;
+  const gp = eio(seg(t, ga, ga + 1.6));
+  $('#gring').setAttribute('stroke-dasharray', `${84 * gp} 100`);
+  $('#gpct').textContent = Math.round(84 * gp);
+  $$('.gb').forEach((el, i) => { const p = eio(seg(t, ga + .2 + i * .25, ga + 1.4 + i * .25)); el.style.width = (el.dataset.p * p) + '%'; });
+  $$('.gp').forEach((el, i) => { const p = eio(seg(t, ga + .2 + i * .25, ga + 1.4 + i * .25)); el.textContent = Math.round(el.dataset.p * p); });
+  $$('.att').forEach((el) => { const p = eback(seg(t, ga + 2.0, ga + 2.4)); el.style.transform = `scale(${Math.max(0, p)})`; el.style.opacity = clamp(p); });
+  $$('.gcard').forEach((el, i) => { el.style.boxShadow = i === 2 ? `0 0 0 ${2 * eo(seg(t, ga + 2.0, ga + 2.4))}px #FF9C85` : 'none'; });
+  if (t > T.goals && t < T.fitness) tapAt(t, ga + 3.4, '#addgoal');
+
+  // ---- Fitness animation
+  const fa = T.fitness + .5;
+  const ci = Math.floor(seg(t, fa + .4, fa + 3.4) * 5);
+  $$('.cat').forEach((el, i) => {
+    const on = i === Math.min(4, ci) && t > fa + .4;
+    el.style.background = on ? '#E7782E' : '#132A2F'; el.style.color = on ? '#1A0C02' : '#F2873A';
+    el.style.transform = `scale(${on ? 1.08 : 1})`;
+  });
+  const fw = eio(seg(t, fa + 3.6, fa + 4.4));
+  $('#fbar').style.width = (25 + 25 * fw) + '%';
+  $('#fweek').textContent = fw > .5 ? 'Week 2 of 4' : 'Week 1 of 4';
+  if (t > T.fitness && t < T.nutrition) tapAt(t, fa + 3.3, '#fplay');
+
+  // ---- Nutrition animation: tap "Log meal" then numbers count up
+  const na = T.nutrition + 1.4;
+  if (t > T.nutrition && t < T.finance) tapAt(t, na, '#logbtn');
+  const np = eio(seg(t, na + .25, na + 1.6));
+  $('#nlog').textContent = int(510 + 650 * np);
+  $('#nrem').textContent = int(1490 - 650 * np);
+  $('#nring').setAttribute('stroke-dasharray', `${(510 + 650 * np) / 20} 100`);
+  [['np', 42, 38], ['nc', 50, 62], ['nf', 16, 18]].forEach(([id, v, d]) => { $('#' + id).textContent = Math.round(v + d * np); $('#' + id + 'b').style.width = ((v + d * np) / 1.6) + '%'; });
+  $('#nmeals').textContent = np > .05 ? '2 meals logged' : '1 meal logged';
+  const nm = eback(seg(t, na + .2, na + .7));
+  $('#nmeal').style.opacity = clamp(nm); $('#nmeal').style.transform = `translateY(${(1 - nm) * 40}px)`;
+  $('#logbtn').style.transform = `scale(${1 - .06 * Math.sin(Math.PI * seg(t, na, na + .25))})`;
+
+  // ---- Finance animation
+  const fi = T.finance + .45;
+  $('#fbal').textContent = money(12480.5 * eio(seg(t, fi, fi + 1.5)));
+  $$('.tx').forEach((el, i) => { const p = eo(seg(t, fi + 1.2 + i * .3, fi + 1.75 + i * .3)); el.style.opacity = p; el.style.transform = `translateX(${(1 - p) * 120}px)`; });
+  if (t > T.finance && t < T.montage) tapAt(t, fi + 3.6, '#addexp');
+
+  // S10 end card
+  $('#s10').style.transformOrigin = '0 50%';
+  $('#s10').style.transform = `scale(${1 + .035 * eio(seg(t, T.end, T.total))})`;
+  $$('#s10 .e').forEach((el, i) => { const st = T.end + .1 + i * .18, p = eo(seg(t, st, st + .6)); set(el, p, `translateY(${(1 - p) * 50}px)`); });
+  const sw = eo(seg(t, T.end - .1, T.end + .8));
+  set($('#swoosh'), sw, `translate(${(1 - sw) * 300}px, ${(1 - sw) * 300}px)`);
+};
+window.render(0);
+</script>
+</body></html>
