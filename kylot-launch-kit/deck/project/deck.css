@@ -1,0 +1,62 @@
+/* Kylot brand: ink #0A0F14 · deep #0F3D3E · teal #2E6F73 · mist #7FB3B8 · sand #EADCC8 · ember #C6601F · flame #F2873A · aqua #5CCFCB */
+:root{
+  --ink:#0A0F14; --deep:#0F3D3E; --teal:#2E6F73; --mist:#7FB3B8; --sand:#EADCC8;
+  --ember:#C6601F; --flame:#F2873A; --aqua:#5CCFCB; --paper:#F3ECE2; --text-dark:#14262A; --body-dark:#BFD8D5;
+}
+body{font-family:'Inter',Arial,sans-serif;font-size:32px;color:#EDE6DA}
+h1,h2,h3,p{margin:0}
+section{padding:128px 128px 160px;box-sizing:border-box;display:flex;flex-direction:column}
+section.dark{background:linear-gradient(160deg,#10403F 0%,#0C2A30 45%,#0A0F14 100%);color:#EDE6DA}
+section.light{background:#F3ECE2;color:#14262A}
+section.ember{background:#C6601F;color:#FBF6EE}
+
+h1,h2,h3{font-family:'Poppins',Arial,sans-serif;font-weight:700;letter-spacing:-0.03em;line-height:1.05}
+h1{font-size:120px}
+h2{font-size:72px}
+h3{font-size:44px;letter-spacing:-0.02em;line-height:1.1}
+.lead{font-size:32px;line-height:1.45;color:#BFD8D5}
+.light .lead{color:#3E5559}
+.small{font-size:24px;line-height:1.45;color:#BFD8D5}
+.light .small{color:#3E5559}
+.eyebrow{font-family:'Inter',Arial,sans-serif;font-size:24px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:#7FB3B8;margin-bottom:28px}
+.light .eyebrow{color:#2E6F73}
+.ember .eyebrow{color:#FBE3CF}
+.hot{color:#F2873A}
+.light .hot{color:#B4561B}
+
+/* footer */
+.foot{position:absolute;left:128px;bottom:64px;width:1664px;display:flex;justify-content:space-between;align-items:center}
+.foot p{font-size:24px;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;color:#7FB3B8}
+.light .foot p{color:#2E6F73}
+.ember .foot p{color:#FBE3CF}
+
+/* pills */
+.pill{display:inline-block;align-self:flex-start;font-size:28px;font-weight:600;padding:18px 32px;border-radius:999px;background:#1A3A3D;border:2px solid #2E6F73;color:#EDE6DA}
+.pill.cta{background:#E7782E;border:2px solid #E7782E;color:#0A0F14}
+
+/* cards */
+.grid4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:32px;margin-top:72px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:40px;margin-top:72px}
+.card{background:#12343A;border:2px solid #24535A;border-radius:32px;padding:44px 40px;display:flex;flex-direction:column;gap:16px}
+.light .card{background:#FBF7F1;border:2px solid #E2D6C6}
+.card .label{font-size:24px;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;color:#F2873A}
+.light .card .label{color:#B4561B}
+.tile{width:96px;height:96px;border-radius:28px;background:#0F3D3E;border:2px solid #3E9CA0;display:flex;align-items:center;justify-content:center}
+.status{font-size:24px;font-weight:600;color:#B23A26}
+
+/* split layout with a poster or screenshot on the right */
+.split{display:flex;gap:96px;align-items:center;flex:1}
+.split .copy{flex:1;display:flex;flex-direction:column}
+.poster{width:659px;height:824px;object-fit:cover;border-radius:36px;box-shadow:0 40px 80px rgba(0,0,0,0.45)}
+.phone{position:relative;width:400px;height:824px;object-fit:cover;border-radius:56px;border:10px solid #1C2B30;box-shadow:0 40px 90px rgba(0,0,0,0.5)}
+.checks{display:flex;flex-direction:column;gap:26px;margin-top:56px}
+.check{display:flex;gap:24px;align-items:center}
+.check p{font-size:32px;color:#EDE6DA}
+.dotk{width:40px;height:40px;border-radius:12px;background:#1F5C5E;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.dotk x-icon{width:26px;height:26px;color:#5CCFCB}
+
+/* motion: plain rules are the finished look */
+.rise{animation:rise 700ms cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0) * 120ms)}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+.fadein{animation:fadein 900ms ease-out both;animation-delay:calc(var(--i,0) * 120ms)}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
