@@ -19,8 +19,14 @@ VID = os.path.join(HERE, '..', 'video')
 VODIR = os.path.join(VID, 'vo')
 
 BEAT = 0.5125
-T = dict(s2=3.6, logo=8.4, hit=9.05, phone=11.1, goals=15.2, fitness=21.35, nutrition=27.5,
-         finance=33.65, montage=39.8, end=43.9, total=51.0)
+T = dict(s2=3.6, lose=6.0, logo=8.4, hit=9.05, phone=11.1, goals=15.2, fitness=21.35, nutrition=27.5,
+         finance=33.65, montage=39.8, end=43.9, total=51.0,
+         lines=[0.25 + i * BEAT * 1.25 for i in range(4)],
+         words=[39.8 + 0.25 + BEAT * k for k in (0, 1.5, 3, 4.5)] + [41.9])
+REAL = os.environ.get('TIMELINE')          # e.g. src/timeline-real.json (founder narration version)
+if REAL:
+    T = json.load(open(REAL))
+NAME = os.environ.get('NAME', 'launch')
 
 VO = [  # (start time, line) — the narration script
     (0.30, "Your goals. Your workouts. Your meals. Your money."),
@@ -65,12 +71,12 @@ def counter(start, dur, n=14):
 
 def score():
     # Act 1: the problem
-    S.pad([45, 52, 60, 64], 0.0, 6.0, 0.55, cutoff=900, attack=1.2)
-    S.pad([41, 48, 57, 64], 6.0, 8.6, 0.6, cutoff=1100, attack=0.4, release=0.6)
-    b = T['goals'] - 30 * BEAT
-    while b < 8.3:
-        if b > 3.5:
-            place(music, b, S.lp(S.kick(0.35 + 0.45 * (b - 3.5) / 4.8), 300))
+    S.pad([45, 52, 60, 64], 0.0, T['lose'], 0.55, cutoff=900, attack=1.2)
+    S.pad([41, 48, 57, 64], T['lose'], T['hit'] - 0.45, 0.6, cutoff=1100, attack=0.4, release=0.6)
+    b = T['goals'] - BEAT * int((T['goals']) / BEAT)
+    while b < T['hit'] - 0.75:
+        if b > T['s2'] - 0.1:
+            place(music, b, S.lp(S.kick(0.35 + 0.45 * (b - T['s2']) / (T['hit'] - T['s2'])), 300))
         b += BEAT
     # Act 2: reveal
     S.pad([36, 48, 55, 64, 74], T['hit'], T['phone'], 0.75, cutoff=2400, attack=0.05, release=0.5)
@@ -108,17 +114,20 @@ def score():
 
 def effects():
     for i in range(4):
-        place(sfx, 0.25 + i * BEAT * 1.25 + 0.04, S.pop(420 + 70 * i), 0.5, pan=-0.2 + 0.13 * i, rev=0.25)
-    place(sfx, 3.2, S.whoosh(0.55, 4000, 600, 0.5), 0.3)
+        place(sfx, T['lines'][i] + 0.04, S.pop(420 + 70 * i), 0.5, pan=-0.2 + 0.13 * i, rev=0.25)
+    place(sfx, T['s2'] - 0.4, S.whoosh(0.55, 4000, 600, 0.5), 0.3)
     for i in range(4):
         place(sfx, T['s2'] + 0.25 + i * 0.22 + 0.13, S.blip(988 - 40 * i, 740 - 50 * i), 0.4, pan=-0.3 + 0.2 * i, rev=0.3)
-    place(sfx, 5.8, S.whoosh(0.9, 3000, 250, 0.35), 0.5)
-    place(sfx, 6.0, S.impact(0.45), 0.3, rev=0.3)
-    place(sfx, 6.3, S.riser(1.0, 260, 900), 0.25)
-    place(sfx, 7.3, S.snap(), 0.5, rev=0.35)
-    for k, tk in enumerate((7.5, 7.62, 7.74)):
-        place(sfx, tk, S.tick(2200 - 200 * k), 0.3 * (1 - 0.25 * k), pan=0.4)
-    place(sfx, 7.85, S.riser(1.2, 150, 2600), 0.55)
+    L = T['lose']
+    tk_draw = min(1.0, (T['hit'] - L) * 0.45)       # the line draws, breaks, then the riser takes over
+    place(sfx, L - 0.2, S.whoosh(0.9, 3000, 250, 0.35), 0.5)
+    place(sfx, L, S.impact(0.45), 0.3, rev=0.3)
+    place(sfx, L + 0.1, S.riser(tk_draw, 260, 900), 0.25)
+    place(sfx, L + 0.1 + tk_draw, S.snap(), 0.5, rev=0.35)
+    for k in range(3):
+        place(sfx, L + 0.25 + tk_draw + 0.1 * k, S.tick(2200 - 200 * k), 0.3 * (1 - 0.25 * k), pan=0.4)
+    rs = L + 0.2 + tk_draw
+    place(sfx, rs, S.riser(T['hit'] - rs, 150, 2600), 0.55)
     L0 = T['hit'] - 0.75
     place(sfx, L0 + 0.42, S.impact(0.35), 0.4, pan=-0.3)
     place(sfx, L0 + 0.58, S.impact(0.35), 0.4, pan=0.3)
@@ -127,35 +136,40 @@ def effects():
     place(sfx, T['phone'] - 0.1, S.whoosh(1.0, 250, 3500, 0.75), 0.4)          # phone rises
     # tab switches
     sw = [T['goals'], T['fitness'], T['nutrition'], T['finance']]
-    sw += [T['montage'] + 0.25 + BEAT * k for k in (0, 1.5, 3, 4.5)]
+    sw += T['words'][:4]
+    if REAL:
+        sw += [T['goals'] + 2.7, T['words'][4]]
     for k, ts in enumerate(sw):
         place(sfx, ts - 0.05, S.whoosh(0.45 if k > 3 else 0.6, 5000, 900, 0.3), 0.25, pan=0.3)
         place(sfx, ts, click(), 0.18)
-    # Goals: ring + bars fill, attention flag, tap
-    ga = T['goals'] + 0.5
-    place(sfx, ga, S.riser(1.6, 400, 1200) * 0.6, 0.18)
-    place(sfx, ga + 1.6, chime([79, 84]), 0.2, rev=0.5)
-    place(sfx, ga + 2.0, S.blip(660, 520, 0.28), 0.3, rev=0.2)
-    place(sfx, ga + 3.4, click(), 0.35)
-    # Fitness: category highlights, tap, progress
-    fa = T['fitness'] + 0.5
-    for k in range(5):
-        place(sfx, fa + 0.4 + k * 0.6, S.tick(1700 + 150 * k), 0.2, pan=-0.4 + 0.2 * k)
-    place(sfx, fa + 3.3, click(), 0.35)
-    place(sfx, fa + 3.6, chime([76, 79, 84]), 0.22, rev=0.5)
-    # Nutrition: tap log meal, meal pops in, counters
-    na = T['nutrition'] + 1.4
-    place(sfx, na, click(), 0.4)
-    place(sfx, na + 0.2, S.pop(600), 0.3, rev=0.3)
-    counter(na + 0.25, 1.35)
-    # Finance: balance counts up, transactions slide in, tap
-    fi = T['finance'] + 0.45
-    counter(fi, 1.5, 18)
-    for i in range(3):
-        place(sfx, fi + 1.2 + i * 0.3, S.whoosh(0.35, 3500, 1500, 0.4), 0.15, pan=0.4)
-    place(sfx, fi + 3.6, click(), 0.35)
+    if REAL:  # real app footage: one highlight cue on "Needs attention"
+        place(sfx, T['goals'] + 3.7, S.blip(880, 1175, 0.3), 0.25, rev=0.3)
+    else:
+        # Goals: ring + bars fill, attention flag, tap
+        ga = T['goals'] + 0.5
+        place(sfx, ga, S.riser(1.6, 400, 1200) * 0.6, 0.18)
+        place(sfx, ga + 1.6, chime([79, 84]), 0.2, rev=0.5)
+        place(sfx, ga + 2.0, S.blip(660, 520, 0.28), 0.3, rev=0.2)
+        place(sfx, ga + 3.4, click(), 0.35)
+        # Fitness: category highlights, tap, progress
+        fa = T['fitness'] + 0.5
+        for k in range(5):
+            place(sfx, fa + 0.4 + k * 0.6, S.tick(1700 + 150 * k), 0.2, pan=-0.4 + 0.2 * k)
+        place(sfx, fa + 3.3, click(), 0.35)
+        place(sfx, fa + 3.6, chime([76, 79, 84]), 0.22, rev=0.5)
+        # Nutrition: tap log meal, meal pops in, counters
+        na = T['nutrition'] + 1.4
+        place(sfx, na, click(), 0.4)
+        place(sfx, na + 0.2, S.pop(600), 0.3, rev=0.3)
+        counter(na + 0.25, 1.35)
+        # Finance: balance counts up, transactions slide in, tap
+        fi = T['finance'] + 0.45
+        counter(fi, 1.5, 18)
+        for i in range(3):
+            place(sfx, fi + 1.2 + i * 0.3, S.whoosh(0.35, 3500, 1500, 0.4), 0.15, pan=0.4)
+        place(sfx, fi + 3.6, click(), 0.35)
     # pull back + end
-    place(sfx, T['montage'] + BEAT * 6.5, S.whoosh(0.9, 2000, 300, 0.5), 0.25)
+    place(sfx, T['end'] - 1.2, S.whoosh(0.9, 2000, 300, 0.5), 0.25)
     place(sfx, T['end'] - 0.1, S.whoosh(1.1, 300, 4000, 0.55), 0.4)
     place(sfx, T['end'], S.impact(0.6), 0.5, rev=0.5)
     place(sfx, T['end'], S.shimmer([72, 76, 79, 83, 86], 3.5, 0.09), 0.3, rev=0.6)
@@ -177,7 +191,8 @@ def narration():
     vo = np.zeros((S.N, 2))
     duck = np.zeros(S.N)
     found = 0
-    for k, (t0, _) in enumerate(VO):
+    starts = [v['start'] for v in T['vofiles']] if REAL else [t0 for t0, _ in VO]
+    for k, t0 in enumerate(starts):
         p = os.path.join(VODIR, f'{k:02d}.wav')
         if not os.path.exists(p):
             continue
@@ -197,7 +212,8 @@ def narration():
 
 if __name__ == '__main__':
     os.makedirs(VODIR, exist_ok=True)
-    with open(os.path.join(VODIR, 'lines.json'), 'w') as f:
+    if not REAL:
+      with open(os.path.join(VODIR, 'lines.json'), 'w') as f:
         json.dump([{'file': f'{k:02d}.wav', 'start': t0, 'text': line} for k, (t0, line) in enumerate(VO)], f, indent=2)
     score()
     effects()
@@ -210,7 +226,7 @@ if __name__ == '__main__':
     mix[-fade:] *= np.linspace(1, 0, fade)[:, None] ** 1.5
     mix /= np.max(np.abs(mix)) / 0.89
     mix = np.tanh(mix * 1.1) / np.tanh(1.1)
-    out = os.path.join(VID, 'launch-audio.wav')
+    out = os.path.join(VID, NAME + '-audio.wav')
     with wave.open(out, 'wb') as w:
         w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)
         w.writeframes((mix * 32767).astype('<i2').tobytes())
