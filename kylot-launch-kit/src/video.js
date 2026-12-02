@@ -40,4 +40,15 @@ const OUT = path.join(__dirname, '..', 'video');
   await new Promise((r) => ff.on('close', r));
   await browser.close();
   console.log('✓', file);
+
+  // Add the sound track (from src/sound.py), loudness-normalised for social (-14 LUFS, -1 dBTP)
+  const wav = path.join(OUT, 'kylot-teaser-audio.wav');
+  if (require('fs').existsSync(wav)) {
+    const withSound = path.join(OUT, 'kylot-teaser-1080x1920-sound.mp4');
+    const mux = spawn('ffmpeg', ['-y', '-i', file, '-i', wav, '-map', '0:v', '-map', '1:a', '-c:v', 'copy',
+      '-af', 'loudnorm=I=-14:TP=-1:LRA=9', '-ar', '48000', '-c:a', 'aac', '-b:a', '256k', '-shortest', '-movflags', '+faststart', withSound],
+      { stdio: ['ignore', 'ignore', 'inherit'] });
+    await new Promise((r) => mux.on('close', r));
+    console.log('✓', withSound);
+  }
 })();
