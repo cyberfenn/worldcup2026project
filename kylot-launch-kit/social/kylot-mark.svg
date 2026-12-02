@@ -1,0 +1,10 @@
+<svg width="740" height="" viewBox="60 55 740 670" xmlns="http://www.w3.org/2000/svg" aria-label="Kylot">
+  <defs>
+    <linearGradient id="ka" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5CCFCB"/><stop offset="1" stop-color="#1E4A52"/></linearGradient>
+    <linearGradient id="kb" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#62D3CE"/><stop offset=".55" stop-color="#3E9CA0"/><stop offset="1" stop-color="#1D4650"/></linearGradient>
+    <linearGradient id="kc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C6561F"/><stop offset="1" stop-color="#EE7E31"/></linearGradient>
+  </defs>
+  <path fill="url(#ka)" d="M72 510 V135 Q72 65 145 65 H278 Q297 65 297 85 V290 Z"/>
+  <path fill="url(#kb)" d="M72 552 L566 68 H775 L128 714 H98 Q72 714 72 688 Z"/>
+  <path fill="url(#kc)" d="M383 552 Q374 542 384 531 L478 425 Q492 410 506 424 L790 708 H568 Q556 708 546 698 Z"/>
+</svg>
